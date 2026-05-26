@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Movie GraphRAG</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="query-panel" aria-label="Movie recommendation query">
+        <div class="brand-row">
+          <div>
+            <p class="eyebrow">GraphRAG Movie Assistant</p>
+            <h1>Ask for movies by meaning, taste, people, or facts.</h1>
+          </div>
+          <span id="healthBadge" class="status-badge">Checking</span>
+        </div>
+
+        <form id="queryForm" class="query-form">
+          <label for="queryInput">Question</label>
+          <div class="input-row">
+            <input
+              id="queryInput"
+              name="query"
+              type="text"
+              maxlength="500"
+              placeholder="Suggest me a movie related to Inception"
+              autocomplete="off"
+              required
+            />
+            <button type="submit">Ask</button>
+          </div>
+        </form>
+
+        <div class="suggestions" aria-label="Example prompts">
+          <button type="button">Movies like Inception</button>
+          <button type="button">Action movies with Tom Hardy</button>
+          <button type="button">Tell me about Christopher Nolan</button>
+        </div>
+      </section>
+
+      <section class="answer-layout" aria-live="polite">
+        <article class="answer-card">
+          <div class="section-heading">
+            <h2>Answer</h2>
+            <span id="duration"></span>
+          </div>
+          <div id="answer" class="answer empty">Your recommendation will appear here.</div>
+        </article>
+
+        <aside class="trace-panel">
+          <div class="section-heading">
+            <h2>Pipeline</h2>
+          </div>
+          <dl>
+            <dt>Classification</dt>
+            <dd id="classification">Waiting</dd>
+            <dt>Resolved entities</dt>
+            <dd id="entities">Waiting</dd>
+            <dt>Unresolved terms</dt>
+            <dd id="unresolved">Waiting</dd>
+          </dl>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
